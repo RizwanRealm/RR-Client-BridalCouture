@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="theme-color" content="#2A080E">
+    <meta name="format-detection" content="telephone=yes">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <title>Brides Couture | Redefining Bridal Royalty</title>
+    <meta name="description" content="Luxury bespoke bridal wear. Experience elegance with Brides Couture in Liberty Market, Lahore.">
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { 
+                        base: '#FCFBF8',        
+                        brandDark: '#2A080E',   
+                        brandBrown: '#8C1C27',  
+                        brandBlush: '#F7E7CE',  
+                        brandRose: '#D4AF37',   
+                        brandSand: '#C5A059',   
+                        charcoal: '#33292A'     
+                    },
+                    fontFamily: { serif: ['"Playfair Display"', 'serif'], sans: ['"Manrope"', 'sans-serif'] },
+                    animation: { 
+                        'spin-slow': 'spin 12s linear infinite', 
+                        'cinematic': 'cinematicMove 20s ease-in-out infinite alternate',
+                        'gradient-x': 'gradientX 3s ease infinite',
+                        'float-slow': 'float 6s ease-in-out infinite'
+                    },
+                    keyframes: { 
+                        cinematicMove: { '0%': { transform: 'scale(1.0) translate3d(0, 0, 0)' }, '100%': { transform: 'scale(1.15) translate3d(-2%, 0, 0)' } },
+                        gradientX: { '0%, 100%': { backgroundPosition: '0% 50%' }, '50%': { backgroundPosition: '100% 50%' } },
+                        float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* === CORE STABILITY === */
+        html { scroll-behavior: smooth; background-color: #2A080E; }
+        body { 
+            background-color: #FCFBF8; color: #2A080E; 
+            overflow-x: hidden; width: 100%; min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* === PRELOADER === */
+        #preloader {
+            position: fixed; inset: 0; z-index: 99999; background-color: #2A080E;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        .loader-ring {
+            width: 50px; height: 50px; border: 2px solid rgba(212, 175, 55, 0.2);
+            border-top-color: #D4AF37; border-radius: 50%;
+            animation: spin-slow 1s linear infinite; margin-bottom: 1rem;
+        }
+        .preloader-text {
+            font-family: "Playfair Display", serif; color: #D4AF37; font-size: 1.2rem;
+            letter-spacing: 0.2em; text-transform: uppercase;
+        }
+        body.loaded #preloader { opacity: 0; visibility: hidden; pointer-events: none; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #FCFBF8; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+
+        /* === NAVBAR === */
+        .nav-fixed-layer {
+            position: fixed; top: 0; left: 0; width: 100%; padding-top: 1px;
+            z-index: 100 !important; transform: translate3d(0,0,0); backface-visibility: hidden;
+            transition: background-color 0.4s ease, height 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+        }
+
+        .nav-transparent { 
+            background: transparent; 
+            backdrop-filter: none; -webkit-backdrop-filter: none;
+            border-bottom: 1px solid transparent; height: 7.5rem; 
+        }
+        .nav-transparent .nav-text { color: #ffffff !important; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+
+        .nav-scrolled { 
+            background: rgba(252, 251, 248, 0.85); 
+            backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3); 
+            box-shadow: 0 10px 30px rgba(42, 8, 14, 0.08); height: 4.5rem; 
+        }
+        .nav-scrolled .nav-text { color: #2A080E !important; text-shadow: none; }
+
+        /* === LOGO === */
+        .logo-circle { 
+            width: 6.5rem; height: 6.5rem; padding: 0.35rem; background: #FCFBF8; border-radius: 9999px; 
+            box-shadow: 0 15px 30px -10px rgba(0,0,0,0.3); 
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); 
+            position: relative; z-index: 101; border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .nav-scrolled .logo-circle { 
+            width: 4.5rem; height: 4.5rem; padding: 0.25rem; 
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.1); 
+            transform: translateY(8px); 
+        }
+        .brand-ring { 
+            position: absolute; inset: -1.5px; border-radius: 9999px; 
+            background: conic-gradient(from 0deg, #2A080E, #D4AF37, #F7E7CE, #D4AF37, #2A080E); 
+            opacity: 1; transition: all 0.5s ease; animation: spin-slow 12s linear infinite; 
+            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), black calc(100% - 1.5px));
+        }
+        .nav-scrolled .brand-ring { transform: scale(0.6); opacity: 0; }
+        .dha-text { transition: all 0.5s ease; opacity: 1; transform: translateY(0); max-height: 20px; margin-top: 0.4rem; display: block; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.5);}
+        .nav-scrolled .dha-text { opacity: 0; transform: translateY(-20px); max-height: 0; margin: 0; }
+
+        /* === MENU LOGIC === */
+        body.menu-open #menu-backdrop { opacity: 1 !important; pointer-events: auto !important; }
+        body.menu-open #side-drawer { transform: translateX(0) !important; }
+        
+        .menu-link { transform: translateX(40px); opacity: 0; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); display: block;}
+        body.menu-open .menu-link { transform: translateX(0); opacity: 1; }
+        body.menu-open .menu-link:nth-child(1) { transition-delay: 0.1s; }
+        body.menu-open .menu-link:nth-child(2) { transition-delay: 0.15s; }
+        body.menu-open .menu-link:nth-child(3) { transition-delay: 0.2s; }
+        body.menu-open .menu-link:nth-child(4) { transition-delay: 0.25s; }
+        body.menu-open .menu-link:nth-child(5) { transition-delay: 0.3s; }
+
+        /* === DRAGGABLE JS MARQUEE === */
+        .marquee-container { 
+            overflow: hidden; width: 100%; cursor: grab; position: relative; 
+            touch-action: pan-y; user-select: none; -webkit-user-select: none;
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+        .marquee-container:active { cursor: grabbing; }
+        .marquee-track { 
+            display: flex; gap: 40px; width: max-content; 
+            will-change: transform; transform: translate3d(0,0,0); backface-visibility: hidden;
+        }
+        .marquee-card { width: 400px; flex-shrink: 0; transform: translateZ(0); backface-visibility: hidden; }
+
+        /* === DESKTOP PILL BUTTON === */
+        .book-btn-perfect {
+            position: relative; z-index: 100; overflow: hidden; border-radius: 9999px;
+            background: linear-gradient(135deg, #D4AF37 0%, #F7E7CE 100%);
+            background-size: 200% auto;
+            padding: 0.6rem 1.8rem; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 8px 20px -5px rgba(212, 175, 55, 0.5); display: flex; align-items: center; justify-content: center;
+        }
+        .book-btn-perfect:hover { transform: scale(1.05); background-position: right center; box-shadow: 0 15px 25px -5px rgba(212, 175, 55, 0.6); }
+        .book-btn-perfect span { color: #2A080E; font-weight: 700; transition: color 0.4s ease; text-shadow: 0 1px 2px rgba(255,255,255,0.4); }
+
+        .text-liquid-gold { background: linear-gradient(to right, #ffffff 10%, #F7E7CE 50%, #D4AF37 90%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+        
+        .reveal-on-scroll { opacity: 0; transform: translateY(30px); transition: all 1s cubic-bezier(0.25, 1, 0.5, 1); }
+        .reveal-on-scroll.visible { opacity: 1; transform: translateY(0); }
+
+        .tilt-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .tilt-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(42, 8, 14, 0.2); }
+        .treatment-overlay { background: linear-gradient(to top, rgba(42,8,14,0.9) 0%, rgba(42,8,14,0.2) 60%, transparent 100%); pointer-events: none;}
+        
+        .faq-content { max-height: 0; opacity: 0; overflow: hidden; transition: all 0.4s ease; }
+        .faq-open .faq-content { max-height: 300px; opacity: 1; margin-top: 0.5rem; }
+        .faq-open .faq-icon { transform: rotate(180deg); color: #D4AF37; }
+
+        #mobile-fab {
+            transform: translateY(150%); opacity: 0; pointer-events: none;
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        #mobile-fab.fab-visible {
+            transform: translateY(0); opacity: 1; pointer-events: auto; z-index: 95;
+        }
+
+        .visit-card-notch { 
+            -webkit-mask-image: radial-gradient(circle at 50% 0, transparent 40px, black 41px); 
+            mask-image: radial-gradient(circle at 50% 0, transparent 40px, black 41px); 
+        }
+        
+        .premium-gradient-bg {
+            background: linear-gradient(135deg, #2A080E 0%, #5C101D 50%, #2A080E 100%);
+            background-size: 200% 200%;
+            animation: smoothPan 15s ease infinite alternate;
+        }
+        @keyframes smoothPan { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+    </style>
+</head>
+<body class="antialiased font-sans relative selection:bg-brandRose selection:text-white">
+
+    <div id="preloader">
+        <div class="loader-ring"></div>
+        <div class="preloader-text">Brides Couture</div>
+    </div>
+
+    <div id="menu-backdrop" class="fixed inset-0 z-[100] bg-black/60 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-500">
+        <div id="side-drawer" class="fixed top-0 right-0 w-[75vw] md:w-[350px] h-full shadow-2xl flex flex-col justify-start pt-32 px-10 border-l border-brandSand/20 bg-gradient-to-br from-[#111111] via-[#2A080E] to-[#050505] z-[90] transform translate-x-full transition-transform duration-500 ease-in-out overflow-hidden">
+            <nav class="flex flex-col items-start gap-8 relative z-10">
+                <a href="#" class="menu-link font-serif text-3xl text-brandSand hover:text-white transition-colors outline-none">Home</a>
+                <a href="#collections" class="menu-link font-serif text-3xl text-brandSand hover:text-white transition-colors outline-none">Collections</a>
+                <a href="#process" class="menu-link font-serif text-3xl text-brandSand hover:text-white transition-colors outline-none">The Process</a>
+                <a href="#consultation" class="menu-link font-serif text-3xl text-brandSand hover:text-white transition-colors outline-none">Consultations</a>
+                <a href="#location" class="menu-link font-serif text-3xl text-brandSand hover:text-white transition-colors outline-none">Boutique</a>
+                <div class="menu-link h-px w-16 bg-brandSand/30 my-2"></div>
+                <div class="menu-link flex gap-6">
+                    <a href="https://www.instagram.com/bridesofficial" target="_blank" class="text-brandBlush hover:text-white transition-colors outline-none"><i class="ph-fill ph-instagram-logo text-3xl"></i></a>
+                    <a href="https://wa.me/923334274448?text=Hi%2C%20I%20would%20like%20to%20book%20a%20bridal%20consultation." target="_blank" class="text-brandBlush hover:text-white transition-colors outline-none"><i class="ph-fill ph-whatsapp-logo text-3xl"></i></a>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <nav class="nav-fixed-layer nav-transparent flex items-center justify-between" id="navbar">
+        <div class="w-full max-w-7xl mx-auto px-4 md:px-6 relative h-full flex items-center justify-between">
+            <div class="flex-1 flex items-center justify-start z-[101]">
+                <a href="https://www.instagram.com/bridesofficial" target="_blank" class="md:hidden nav-text hover:text-brandRose transition-colors outline-none">
+                    <i class="ph ph-instagram-logo text-2xl"></i>
+                </a>
+            </div>
+            
+            <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-auto flex flex-col items-center justify-center">
+                <a href="#" class="group flex flex-col items-center text-center outline-none">
+                    <div class="logo-circle flex items-center justify-center relative">
+                        <div class="brand-ring"></div>
+                        <div class="w-full h-full rounded-full overflow-hidden flex items-center justify-center bg-base z-[102] relative">
+                            <img src="assets/logo.jpg" alt="Brides Couture" class="absolute inset-0 w-full h-full object-contain object-center p-1">
+                        </div>
+                    </div>
+                    <span class="dha-text text-[8px] uppercase tracking-[0.3em] font-bold drop-shadow-md">LIBERTY MARKET</span>
+                </a>
+            </div>
+            
+            <div class="flex-1 flex items-center justify-end gap-6 z-[101]">
+                <a href="https://www.instagram.com/bridesofficial" target="_blank" class="hidden md:block nav-text hover:text-brandRose transition-colors outline-none">
+                    <i class="ph ph-instagram-logo text-2xl"></i>
+                </a>
+                <a href="https://wa.me/923334274448?text=Hi%2C%20I%20would%20like%20to%20book%20a%20bridal%20consultation." target="_blank" class="book-btn-perfect hidden lg:flex outline-none">
+                    <span class="text-[10px] uppercase tracking-[0.2em] whitespace-nowrap">Consultation</span>
+                </a>
+                <button id="menu-btn" class="nav-text hover:text-brandRose transition-colors outline-none cursor-pointer relative z-[101]">
+                    <i id="menu-icon" class="ph ph-list text-[32px] drop-shadow-md"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mobile-fab" class="fixed bottom-6 left-6 right-6 sm:hidden">
+        <a href="https://wa.me/923334274448?text=Hi%2C%20I%20would%20like%20to%20book%20a%20bridal%20consultation." class="block w-full bg-gradient-to-r from-brandSand via-brandBlush to-brandSand bg-[length:200%_auto] animate-gradient-x text-brandDark py-4 rounded-xl text-center font-extrabold uppercase tracking-widest text-xs shadow-[0_10px_30px_rgba(212,175,55,0.5)] border border-white/50 backdrop-blur-sm active:scale-95 transition-transform duration-200 outline-none">Book Consultation</a>
+    </div>
+
+    <div class="relative w-full z-10 flex flex-col bg-brandDark">
+        <div class="fixed top-0 left-0 w-full h-screen z-0 overflow-hidden bg-brandDark">
+            <div class="absolute inset-0 hidden md:block">
+                <img src="assets/hero-desktop.jpg" alt="Luxury Bridal Wear" class="absolute inset-0 w-full h-full object-cover object-[center_30%] opacity-90 animate-cinematic">
+            </div>
+            <div class="absolute inset-0 md:hidden">
+                <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover object-center opacity-90">
+                    <source src="assets/mobile-hero.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-b from-brandDark/80 via-black/20 to-brandDark/90"></div>
+        </div>
+
+        <header class="relative w-full min-h-screen flex flex-col items-center justify-center px-6 py-32 pointer-events-none text-center">
+            <div class="relative z-20 pointer-events-auto w-full max-w-5xl mt-12 md:mt-0">
+                <div class="hero-anim inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-6 py-2 rounded-full mb-6 cursor-default">
+                    <i class="ph-fill ph-crown text-brandRose text-xl"></i>
+                    <span class="text-[10px] md:text-[12px] font-bold text-white uppercase tracking-[0.3em] drop-shadow-md">Luxury Couture</span>
+                </div>
+                <h1 class="hero-anim font-serif text-5xl sm:text-6xl md:text-[7rem] lg:text-[7.5rem] leading-[1.1] text-white mb-6 tracking-tight drop-shadow-2xl">
+                    Where Dreams Become<br>
+                    <span class="italic font-light text-liquid-gold">Bridal Couture.</span>
+                </h1>
+                <p class="hero-anim text-white/90 text-lg md:text-xl font-light max-w-2xl mx-auto mb-10 leading-relaxed px-4 drop-shadow-lg">
+                    Redefining Bridal Royalty with handcrafted elegance, bespoke silhouettes, and timeless joy.
+                </p>
+                <div class="hero-anim">
+                    <a href="#collections" class="inline-flex items-center justify-center px-10 py-4 rounded-full bg-brandSand text-brandDark font-bold text-xs uppercase tracking-[0.2em] hover:bg-white transition-colors shadow-lg outline-none">
+                        Explore Collections
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <main class="relative z-20 bg-base w-full flex flex-col shadow-[0_-20px_40px_rgba(0,0,0,0.3)] rounded-t-[2rem] md:rounded-t-[3rem]">
+            
+            <section class="py-16 md:py-24 px-6 max-w-7xl mx-auto w-full">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="flex flex-col items-center gap-4 group reveal-on-scroll">
+                        <div class="relative w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden shadow-md border-[3px] border-brandSand/30 bg-[#F7E7CE] transition-transform duration-500 group-hover:scale-105">
+                            <img src="assets/bubble1.jpg" alt="Signature" class="absolute inset-0 w-full h-full object-cover object-center" loading="lazy">
+                        </div>
+                        <span class="font-serif text-lg text-brandDark text-center font-bold">Signature<br><span class="text-[10px] text-brandSand uppercase tracking-widest font-sans">Bespoke</span></span>
+                    </div>
+                    <div class="flex flex-col items-center gap-4 group reveal-on-scroll" style="transition-delay: 100ms;">
+                        <div class="relative w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden shadow-md border-[3px] border-brandSand/30 bg-[#F7E7CE] transition-transform duration-500 group-hover:scale-105">
+                            <img src="assets/bubble2.jpg" alt="Aurelia" class="absolute inset-0 w-full h-full object-cover object-center" loading="lazy">
+                        </div>
+                        <span class="font-serif text-lg text-brandDark text-center font-bold">Aurelia<br><span class="text-[10px] text-brandSand uppercase tracking-widest font-sans">Elegant</span></span>
+                    </div>
+                    <div class="flex flex-col items-center gap-4 group reveal-on-scroll" style="transition-delay: 200ms;">
+                        <div class="relative w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden shadow-md border-[3px] border-brandSand/30 bg-[#F7E7CE] transition-transform duration-500 group-hover:scale-105">
+                            <img src="assets/bubble3.jpg" alt="Heritage" class="absolute inset-0 w-full h-full object-cover object-center" loading="lazy">
+                        </div>
+                        <span class="font-serif text-lg text-brandDark text-center font-bold">Heritage<br><span class="text-[10px] text-brandSand uppercase tracking-widest font-sans">Royal</span></span>
+                    </div>
+                    <div class="flex flex-col items-center gap-4 group reveal-on-scroll" style="transition-delay: 300ms;">
+                        <div class="relative w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden shadow-md border-[3px] border-brandSand/30 bg-[#F7E7CE] transition-transform duration-500 group-hover:scale-105">
+                            <img src="assets/bubble4.jpg" alt="Worldwide" class="absolute inset-0 w-full h-full object-cover object-center" loading="lazy">
+                        </div>
+                        <span class="font-serif text-lg text-brandDark text-center font-bold">Worldwide<br><span class="text-[10px] text-brandSand uppercase tracking-widest font-sans">Delivery</span></span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="collections" class="py-24 bg-[#F5F2EB] px-6">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-16 reveal-on-scroll">
+                        <h2 class="font-serif text-4xl md:text-5xl text-brandDark mb-4">Signature Collections</h2>
+                        <div class="h-px w-16 bg-brandSand mx-auto mb-4"></div>
+                        <p class="text-brandBrown font-bold text-xs uppercase tracking-[0.3em]">Opulent • Radiant</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="tilt-card relative h-[500px] md:h-[650px] w-full rounded-[2rem] overflow-hidden shadow-xl group reveal-on-scroll bg-[#F7E7CE]">
+                            <img src="assets/luminous.jpg" alt="Luminous" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                            <div class="absolute inset-0 treatment-overlay"></div>
+                            <div class="absolute bottom-0 left-0 w-full p-8 md:p-12 z-20">
+                                <h3 class="font-serif text-3xl md:text-5xl text-white mb-2 drop-shadow-md">Luminous</h3>
+                                <p class="text-brandSand text-xs font-bold uppercase tracking-[0.2em] mb-6">Modern Sophistication</p>
+                                <a href="https://wa.me/923334274448?text=Hi%2C%20I%20want%20to%20inquire%20about%20the%20Luminous%20Collection." target="_blank" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white border-b border-brandSand pb-1 hover:text-brandSand transition-colors outline-none">Explore <i class="ph-bold ph-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        <div class="tilt-card relative h-[500px] md:h-[650px] w-full rounded-[2rem] overflow-hidden shadow-xl group reveal-on-scroll bg-[#F7E7CE]" style="transition-delay: 200ms;">
+                            <img src="assets/mehrab.jpg" alt="Mehrab" class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                            <div class="absolute inset-0 treatment-overlay"></div>
+                            <div class="absolute bottom-0 left-0 w-full p-8 md:p-12 z-20">
+                                <h3 class="font-serif text-3xl md:text-5xl text-white mb-2 drop-shadow-md">Mehrab</h3>
+                                <p class="text-brandSand text-xs font-bold uppercase tracking-[0.2em] mb-6">Deep Crimson Heritage</p>
+                                <a href="https://wa.me/923334274448?text=Hi%2C%20I%20want%20to%20inquire%20about%20the%20Mehrab%20Collection." target="_blank" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white border-b border-brandSand pb-1 hover:text-brandSand transition-colors outline-none">Explore <i class="ph-bold ph-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="process" class="py-24 px-6 bg-base relative z-20">
+                <div class="max-w-7xl mx-auto px-6">
+                    <div class="text-center mb-20 reveal-on-scroll">
+                        <h3 class="font-serif text-3xl md:text-5xl text-brandDark mb-4">The Bespoke Process</h3>
+                        <p class="text-brandBrown font-light max-w-2xl mx-auto">From vision to reality, tailored precisely for your big day.</p>
+                    </div>
+                    <div class="relative max-w-5xl mx-auto" id="journey-container">
+                        <div class="absolute left-8 md:left-[50%] top-0 bottom-0 w-0.5 bg-brandSand/20 md:-translate-x-1/2"></div>
+                        <div id="journey-line" class="absolute left-8 md:left-[50%] top-0 w-0.5 bg-gradient-to-b from-brandRose via-brandBrown to-brandDark md:-translate-x-1/2 h-0 transition-all duration-100"></div>
+                        
+                        <div class="space-y-16 md:space-y-24 relative z-10">
+                            <div class="journey-step flex flex-row md:flex-row items-start md:items-center justify-between gap-6 md:gap-8 reveal-on-scroll">
+                                <div class="w-full md:w-5/12 text-left md:text-right order-2 md:order-1 pl-4 md:pl-0 pt-2 md:pt-0">
+                                    <h4 class="font-serif text-xl md:text-2xl text-brandDark mb-2">01. Vision</h4>
+                                    <p class="text-base text-charcoal leading-relaxed font-medium">Connect online or in-store to share your dream design.</p>
+                                </div>
+                                <div class="w-16 h-16 bg-base border-2 border-brandSand rounded-full flex-shrink-0 flex items-center justify-center shadow-lg relative order-1 md:order-2 z-20">
+                                    <i class="ph-fill ph-chat-circle text-2xl text-brandBrown"></i>
+                                </div>
+                                <div class="hidden md:block w-5/12 order-3"></div>
+                            </div>
+                            
+                            <div class="journey-step flex flex-row md:flex-row items-start md:items-center justify-between gap-6 md:gap-8 reveal-on-scroll">
+                                <div class="hidden md:block w-5/12 order-1"></div>
+                                <div class="w-16 h-16 bg-base border-2 border-brandSand rounded-full flex-shrink-0 flex items-center justify-center shadow-lg relative order-1 md:order-2 z-20">
+                                    <i class="ph-fill ph-scissors text-2xl text-brandBrown"></i>
+                                </div>
+                                <div class="w-full md:w-5/12 text-left md:text-left order-2 md:order-3 pl-4 md:pl-0 pt-2 md:pt-0">
+                                    <h4 class="font-serif text-xl md:text-2xl text-brandDark mb-2">02. Craft</h4>
+                                    <p class="text-base text-charcoal leading-relaxed font-medium">Artisans bring your silhouette and intricate embroidery to life.</p>
+                                </div>
+                            </div>
+
+                            <div class="journey-step flex flex-row md:flex-row items-start md:items-center justify-between gap-6 md:gap-8 reveal-on-scroll">
+                                <div class="w-full md:w-5/12 text-left md:text-right order-2 md:order-1 pl-4 md:pl-0 pt-2 md:pt-0">
+                                    <h4 class="font-serif text-xl md:text-2xl text-brandDark mb-2">03. Reveal</h4>
+                                    <p class="text-base text-charcoal leading-relaxed font-medium">Fitted in-store or delivered worldwide for your big day.</p>
+                                </div>
+                                <div class="w-16 h-16 bg-base border-2 border-brandSand rounded-full flex-shrink-0 flex items-center justify-center shadow-lg relative order-1 md:order-2 z-20">
+                                    <i class="ph-fill ph-sparkle text-2xl text-brandBrown"></i>
+                                </div>
+                                <div class="hidden md:block w-5/12 order-3"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="consultation" class="py-24 px-6 relative z-20 bg-[#F5F2EB]">
+                <div class="max-w-6xl mx-auto reveal-on-scroll relative">
+                    
+                    <div class="text-center mb-16 relative z-10">
+                        <i class="ph-fill ph-crown text-brandRose text-4xl mb-4 inline-block drop-shadow-sm"></i>
+                        <h2 class="font-serif text-4xl md:text-5xl text-brandDark mb-4">Book Your Consultation</h2>
+                        <div class="h-px w-20 bg-brandSand mx-auto mb-6 opacity-80"></div>
+                        <p class="text-charcoal font-light text-lg">Choose how you'd like to connect with our master designers.</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 relative z-10">
+                        
+                        <div class="group bg-white border border-brandSand/30 rounded-[1.5rem] p-8 text-center hover:border-brandSand transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_20px_40px_rgba(42,8,14,0.08)] cursor-pointer">
+                            <div class="w-16 h-16 mx-auto bg-[#F7E7CE] border border-brandSand/30 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
+                                <i class="ph-fill ph-storefront text-2xl text-brandDark"></i>
+                            </div>
+                            <h4 class="font-serif text-2xl text-brandDark mb-3">In-Store</h4>
+                            <p class="text-sm text-charcoal mb-8 font-light leading-relaxed">Visit our Liberty Market boutique for a private, dedicated fitting.</p>
+                            <a href="https://wa.me/923334274448?text=Hi%2C%20I%27d%20like%20to%20book%20an%20In-Store%20bridal%20consultation." target="_blank" class="inline-block w-full px-8 py-3 bg-transparent border border-brandDark text-brandDark text-xs font-bold uppercase tracking-widest rounded-full group-hover:bg-brandDark group-hover:text-brandSand transition-colors outline-none">Book Slot</a>
+                        </div>
+                        
+                        <div class="group bg-white border border-brandSand rounded-[1.5rem] p-8 text-center hover:border-brandRose transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_20px_40px_rgba(212,175,55,0.15)] cursor-pointer relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brandSand via-brandRose to-brandSand"></div>
+                            <div class="w-16 h-16 mx-auto bg-brandDark border border-brandSand/30 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 shadow-inner">
+                                <i class="ph-fill ph-globe-hemisphere-west text-2xl text-brandSand"></i>
+                            </div>
+                            <h4 class="font-serif text-2xl text-brandDark mb-3">Virtual</h4>
+                            <p class="text-sm text-charcoal mb-8 font-light leading-relaxed">Worldwide digital consultation from the comfort of your home.</p>
+                            <a href="https://wa.me/923334274448?text=Hi%2C%20I%27d%20like%20to%20schedule%20a%20Virtual%20bridal%20consultation." target="_blank" class="inline-block w-full px-8 py-3 bg-brandDark text-brandSand border border-brandDark text-xs font-bold uppercase tracking-widest rounded-full hover:bg-brandSand hover:text-brandDark transition-colors outline-none shadow-md">Schedule</a>
+                        </div>
+                        
+                        <div class="group bg-white border border-brandSand/30 rounded-[1.5rem] p-8 text-center hover:border-brandSand transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_20px_40px_rgba(42,8,14,0.08)] cursor-pointer">
+                            <div class="w-16 h-16 mx-auto bg-[#F7E7CE] border border-brandSand/30 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
+                                <i class="ph-fill ph-pen-nib text-2xl text-brandDark"></i>
+                            </div>
+                            <h4 class="font-serif text-2xl text-brandDark mb-3">Bespoke</h4>
+                            <p class="text-sm text-charcoal mb-8 font-light leading-relaxed">Commission a fully custom, one-of-a-kind luxury masterpiece.</p>
+                            <a href="https://wa.me/923334274448?text=Hi%2C%20I%20have%20a%20bespoke%20inquiry%20for%20my%20bridal%20dress." target="_blank" class="inline-block w-full px-8 py-3 bg-transparent border border-brandDark text-brandDark text-xs font-bold uppercase tracking-widest rounded-full group-hover:bg-brandDark group-hover:text-brandSand transition-colors outline-none">Inquire</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-24 px-6 max-w-7xl mx-auto reveal-on-scroll bg-base relative z-20">
+                <div class="text-center mb-16">
+                    <h3 class="font-serif text-4xl md:text-5xl text-brandDark mb-4">The Bridal Diaries</h3>
+                    <div class="h-px w-12 bg-brandSand mx-auto mb-4"></div>
+                    <p class="text-brandBrown font-light text-[11px] md:text-xs tracking-[0.2em] uppercase">Real Love • Real Smiles</p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 md:gap-10 pb-12">
+                    <div class="relative w-full aspect-[4/5] rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-xl bg-[#F7E7CE] group border border-brandSand/20">
+                        <img src="assets/couple1.jpg" alt="Couple" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-1000 group-hover:scale-105" loading="lazy">
+                    </div>
+                    <div class="relative w-full aspect-[4/5] rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-xl bg-[#F7E7CE] group border border-brandSand/20 translate-y-8 md:translate-y-16">
+                        <img src="assets/couple2.jpg" alt="Bride" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-1000 group-hover:scale-105" loading="lazy">
+                    </div>
+                    <div class="relative w-full aspect-[4/5] rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-xl bg-[#F7E7CE] group border border-brandSand/20">
+                        <img src="assets/couple3.jpg" alt="Couple Details" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-1000 group-hover:scale-105" loading="lazy">
+                    </div>
+                    <div class="relative w-full aspect-[4/5] rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-xl bg-[#F7E7CE] group border border-brandSand/20 translate-y-8 md:translate-y-16">
+                        <img src="assets/couple4.jpg" alt="Bride Portrait" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-1000 group-hover:scale-105" loading="lazy">
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-32 bg-brandDark overflow-hidden reveal-on-scroll relative mt-10">
+                <div class="absolute inset-0 bg-[url('assets/bubble1.jpg')] opacity-5 bg-cover bg-center mix-blend-overlay pointer-events-none"></div>
+                <div class="text-center mb-16 relative z-10">
+                    <i class="ph-fill ph-heart text-brandRose text-4xl mb-4 inline-block"></i>
+                    <h3 class="font-serif text-4xl md:text-5xl text-white mb-4">Client Love</h3>
+                    <p class="text-brandSand text-xs uppercase tracking-[0.3em]">Rated 4.8 Stars</p>
+                </div>
+                
+                <div class="marquee-container relative z-10" id="marqueeContainer">
+                    <div class="marquee-track" id="marqueeTrack">
+                        <div class="marquee-card flex flex-col items-center text-center px-6">
+                            <div class="flex text-brandRose mb-6 text-xl"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                            <p class="italic mb-8 text-lg font-light leading-relaxed text-white/90">"Beyond beautiful 🤍✨ So elegant, so different, couldn’t have asked for a better bridal dress."</p>
+                            <p class="font-bold text-brandSand uppercase tracking-widest text-sm">Anika Asher</p>
+                        </div>
+                        <div class="marquee-card flex flex-col items-center text-center px-6">
+                            <div class="flex text-brandRose mb-6 text-xl"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                            <p class="italic mb-8 text-lg font-light leading-relaxed text-white/90">"Such beautiful dresses, and they tailor it very quickly! Excellent customer service. Highly recommend."</p>
+                            <p class="font-bold text-brandSand uppercase tracking-widest text-sm">Maryam Javaid</p>
+                        </div>
+                        <div class="marquee-card flex flex-col items-center text-center px-6">
+                            <div class="flex text-brandRose mb-6 text-xl"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                            <p class="italic mb-8 text-lg font-light leading-relaxed text-white/90">"My dress was as I imagined it to be and was delivered perfectly on time. Exquisite craftsmanship."</p>
+                            <p class="font-bold text-brandSand uppercase tracking-widest text-sm">Rida Iqbal</p>
+                        </div>
+                        <div class="marquee-card flex flex-col items-center text-center px-6">
+                            <div class="flex text-brandRose mb-6 text-xl"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                            <p class="italic mb-8 text-lg font-light leading-relaxed text-white/90">"Beautiful designs. Good people. On time delivery and quality work. Recommended. Reasonable prices."</p>
+                            <p class="font-bold text-brandSand uppercase tracking-widest text-sm">Muhammad Fawad</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-24 px-6 max-w-3xl mx-auto reveal-on-scroll">
+                <h3 class="font-serif text-3xl md:text-4xl text-brandDark text-center mb-10">Expert Answers</h3>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-xl border border-brandSand/30 overflow-hidden cursor-pointer shadow-sm hover:shadow-md" onclick="toggleFaq(this)">
+                        <div class="p-6 flex justify-between items-center"><span class="faq-title font-serif text-lg text-brandDark font-bold">Do you offer international shipping?</span><i class="faq-icon ph-bold ph-caret-down text-brandSand"></i></div>
+                        <div class="faq-content px-6"><p class="pb-6 text-sm text-charcoal">Yes, we proudly cater to global brides with secure worldwide delivery and virtual consultations.</p></div>
+                    </div>
+                    <div class="bg-white rounded-xl border border-brandSand/30 overflow-hidden cursor-pointer shadow-sm hover:shadow-md" onclick="toggleFaq(this)">
+                        <div class="p-6 flex justify-between items-center"><span class="faq-title font-serif text-lg text-brandDark font-bold">Do I need an appointment?</span><i class="faq-icon ph-bold ph-caret-down text-brandSand"></i></div>
+                        <div class="faq-content px-6"><p class="pb-6 text-sm text-charcoal">While walk-ins are welcome to browse, we highly recommend booking an appointment for a dedicated bespoke consultation.</p></div>
+                    </div>
+                    <div class="bg-white rounded-xl border border-brandSand/30 overflow-hidden cursor-pointer shadow-sm hover:shadow-md" onclick="toggleFaq(this)">
+                        <div class="p-6 flex justify-between items-center"><span class="faq-title font-serif text-lg text-brandDark font-bold">How long does a custom dress take?</span><i class="faq-icon ph-bold ph-caret-down text-brandSand"></i></div>
+                        <div class="faq-content px-6"><p class="pb-6 text-sm text-charcoal">We advise booking at least 2-3 months in advance to ensure ample time for intricate detailing and perfect fittings.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="location" class="pt-32 pb-32 bg-base z-20 relative -mt-px">
+                <div class="max-w-7xl mx-auto px-6 reveal-on-scroll">
+                    <div class="flex justify-center mb-8 relative z-30">
+                        <div class="bg-base/80 backdrop-blur-xl border border-brandSand/60 rounded-full px-8 py-2.5 shadow-lg animate-float-slow ring-1 ring-brandSand/30">
+                            <span class="text-brandDark text-[10px] font-bold uppercase tracking-[0.25em] whitespace-nowrap drop-shadow-sm flex items-center gap-2">
+                                <i class="ph-fill ph-map-pin text-brandRose text-sm"></i> Location
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="bg-brandDark rounded-3xl p-8 md:p-16 shadow-2xl relative overflow-hidden visit-card-notch mt-4 border border-brandSand/30">
+                        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brandBrown/40 rounded-full blur-[100px] pointer-events-none"></div>
+                        
+                        <div class="flex justify-center w-full relative z-30 pt-4">
+                            <div class="relative letter-spacing-[0.1em] uppercase pb-2 cursor-default font-serif text-lg md:text-xl text-brandSand text-shadow-lg">
+                                The Boutique
+                                <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-full h-[2px] bg-brandSand"></div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center relative z-10 mt-12">
+                            <div class="text-base space-y-8 h-[320px] relative">
+                                <div class="absolute inset-0 flex flex-col justify-center">
+                                    <h2 class="font-serif text-3xl md:text-4xl mb-4 text-white">Visit Our Boutique</h2>
+                                    <div class="h-0.5 w-12 bg-brandSand opacity-50 mb-8"></div>
+                                    <address class="space-y-4 font-light text-white/90 not-italic">
+                                        <p class="flex items-start gap-4"><i class="ph-fill ph-map-pin text-brandRose text-xl mt-1"></i><span class="leading-relaxed">79 The Liberty Mall, Block C2,<br>Liberty Market, Gulberg III, Lahore.</span></p>
+                                        <p class="flex items-start gap-4"><i class="ph-fill ph-clock text-brandRose text-xl mt-1"></i><span class="leading-relaxed">Mon - Sat: 12:00 PM - 10:00 PM<br><span class="font-bold text-brandSand">Sunday: Closed</span></span></p>
+                                        <p class="flex items-center gap-4"><i class="ph-fill ph-phone text-brandRose text-xl"></i><a href="tel:+923334274448" class="text-lg underline underline-offset-4 decoration-brandSand hover:text-brandSand transition-colors">+92 333 4274448</a></p>
+                                    </address>
+                                    <div class="mt-8">
+                                        <a href="https://maps.app.goo.gl/VJG5eHs6T3x9Hof17" target="_blank" class="inline-flex items-center gap-2 border border-brandSand/40 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-[0.2em] hover:bg-brandSand hover:text-brandDark hover:border-brandSand transition-all duration-300 outline-none text-white">
+                                            Get Directions <i class="ph-bold ph-arrow-right"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="h-[350px] w-full rounded-2xl overflow-hidden border border-brandSand/30 shadow-2xl relative bg-[#111] z-10 transform translateZ(0)">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d217708.970958236!2d74.16759812812502!3d31.504855509812852!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391905ff6333124d%3A0xc9583ef72aa2c3b6!2sBrides%20Couture!5e0!3m2!1sen!2s!4v1772986658084!5m2!1sen!2s" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="opacity-90 hover:opacity-100 transition-opacity duration-500 absolute top-0 left-0"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="relative w-full premium-gradient-bg pb-32 md:pb-12 pt-8 md:pt-12 z-20 overflow-hidden -mt-[1px]">
+            <div class="absolute top-0 left-0 w-full overflow-hidden leading-[0] z-20 pointer-events-none">
+                <svg class="relative block w-full h-10 md:h-14 transform -translate-y-px" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                    <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" fill="#FCFBF8"></path>
+                </svg>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-6 relative z-20 flex flex-col items-center pt-8">
+                <div class="text-center flex flex-col justify-center items-center w-full mb-8 relative z-20">
+                    <h2 class="font-serif text-5xl sm:text-7xl md:text-[7rem] lg:text-[9rem] tracking-tighter font-bold text-transparent bg-clip-text bg-gradient-to-br from-[#D4AF37] via-[#F7E7CE] to-[#8C1C27] pb-2 leading-[0.8] text-center w-full drop-shadow-2xl">
+                        Brides Couture
+                    </h2>
+                    <div class="w-full flex justify-center mt-6 md:mt-8 gap-4">
+                        <span class="text-brandSand/80 text-[10px] md:text-xs font-bold uppercase tracking-[0.4em] text-center border border-brandSand/30 px-6 py-2.5 rounded-full backdrop-blur-sm bg-brandDark/50">Redefining Bridal Royalty</span>
+                    </div>
+                </div>
+
+                <div class="w-full flex flex-col md:flex-row justify-between items-center gap-6 relative z-20 pt-4 mt-2">
+                    <div class="flex items-center gap-4 text-xs text-brandSand/80 font-medium">
+                        <p>© 2026 Brides Couture.</p>
+                        <span class="text-brandSand/40">|</span>
+                        <a href="https://www.bridesofficial.com" target="_blank" class="hover:text-brandSand transition-colors uppercase tracking-wider underline underline-offset-4 decoration-brandSand/40">Official Website</a>
+                    </div>
+                    <div class="flex gap-6 items-center">
+                        <a href="https://www.facebook.com/bridescouture" target="_blank" class="text-brandSand hover:text-white transition-colors duration-300 outline-none"><i class="ph-fill ph-facebook-logo text-2xl drop-shadow-md"></i></a>
+                        <a href="https://www.instagram.com/bridesofficial" target="_blank" class="text-brandSand hover:text-white transition-colors duration-300 outline-none"><i class="ph-fill ph-instagram-logo text-2xl drop-shadow-md"></i></a>
+                        <a href="https://wa.me/923334274448?text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20Brides%20Couture." target="_blank" class="text-brandSand hover:text-white transition-colors duration-300 outline-none"><i class="ph-fill ph-whatsapp-logo text-2xl drop-shadow-md"></i></a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        const hidePreloader = () => { 
+            const preloader = document.getElementById('preloader');
+            if(preloader) {
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+                setTimeout(() => preloader.style.display = 'none', 600);
+            }
+        };
+        window.addEventListener('load', hidePreloader);
+        setTimeout(hidePreloader, 1000); 
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            if(typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                gsap.registerPlugin(ScrollTrigger);
+                
+                gsap.from(".hero-anim", { y: 30, opacity: 0, duration: 1.2, stagger: 0.15, delay: 0.5, ease: "power3.out" });
+
+                gsap.to("#journey-line", {
+                    height: "100%",
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: ".space-y-16",
+                        start: "top 70%",
+                        end: "bottom center",
+                        scrub: 1
+                    }
+                });
+            }
+
+            const reveals = document.querySelectorAll('.reveal-on-scroll');
+            const checkReveals = () => {
+                const triggerBottom = window.innerHeight * 0.9;
+                reveals.forEach(el => {
+                    if(el.getBoundingClientRect().top < triggerBottom) {
+                        el.classList.add('visible');
+                    }
+                });
+            };
+            window.addEventListener('scroll', checkReveals);
+            checkReveals(); 
+
+            // Menu
+            const menuBtn = document.getElementById('menu-btn');
+            const backdrop = document.getElementById('menu-backdrop');
+            const links = document.querySelectorAll('.menu-link');
+            const icon = document.getElementById('menu-icon');
+            let isMenuOpen = false;
+
+            function toggleMenu() {
+                isMenuOpen = !isMenuOpen;
+                if(isMenuOpen) {
+                    document.body.classList.add('menu-open');
+                    icon.classList.replace('ph-list', 'ph-x');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    document.body.classList.remove('menu-open');
+                    icon.classList.replace('ph-x', 'ph-list');
+                    document.body.style.overflow = 'auto';
+                }
+            }
+
+            if(menuBtn) menuBtn.addEventListener('click', toggleMenu);
+            if(backdrop) backdrop.addEventListener('click', (e) => { if (e.target === backdrop) toggleMenu(); });
+            links.forEach(l => l.addEventListener('click', toggleMenu));
+
+            // FAQ
+            window.toggleFaq = function(element) { 
+                const isOpened = element.classList.contains('faq-open'); 
+                document.querySelectorAll('.faq-open').forEach(el => el.classList.remove('faq-open')); 
+                if (!isOpened) element.classList.add('faq-open'); 
+            };
+
+            // Navbar Scroll
+            const navbar = document.getElementById('navbar');
+            const mobileFab = document.getElementById('mobile-fab');
+            
+            window.addEventListener('scroll', () => {
+                if(window.scrollY > 50) {
+                    navbar.classList.replace('nav-transparent', 'nav-scrolled');
+                } else {
+                    navbar.classList.replace('nav-scrolled', 'nav-transparent');
+                }
+                
+                if(mobileFab) {
+                    if(window.scrollY > window.innerHeight * 0.5) {
+                        mobileFab.classList.add('fab-visible');
+                    } else {
+                        mobileFab.classList.remove('fab-visible');
+                    }
+                }
+            }, {passive: true});
+            window.dispatchEvent(new Event('scroll'));
+
+            // Marquee Logic
+            const marqueeContainer = document.getElementById('marqueeContainer');
+            const marqueeTrack = document.getElementById('marqueeTrack');
+            
+            if (marqueeContainer && marqueeTrack) {
+                if(!marqueeTrack.classList.contains('cloned')) {
+                    marqueeTrack.classList.add('cloned');
+                    marqueeTrack.innerHTML += marqueeTrack.innerHTML;
+                }
+                
+                let scrollPos = 0; 
+                let isDragging = false; 
+                let startX = 0; 
+                let currentTranslate = 0; 
+                let prevTranslate = 0; 
+                let animationID; 
+                let speed = 0.8;
+                let singleSetWidth = 0;
+                let lastTime = performance.now();
+
+                setTimeout(() => {
+                    const cards = marqueeTrack.children;
+                    for(let i=0; i<4; i++) { singleSetWidth += cards[i].getBoundingClientRect().width + 40; } 
+
+                    function animateMarquee(currentTime) {
+                        if (!isDragging) {
+                            const deltaTime = currentTime - lastTime;
+                            if (deltaTime < 100) {
+                                const moveAmount = speed * (deltaTime / 16.6);
+                                scrollPos -= moveAmount; 
+                                if (scrollPos <= -singleSetWidth) { scrollPos += singleSetWidth; }
+                                currentTranslate = scrollPos;
+                                marqueeTrack.style.transform = `translate3d(${currentTranslate.toFixed(2)}px, 0, 0)`; 
+                            }
+                        }
+                        lastTime = currentTime;
+                        animationID = requestAnimationFrame(animateMarquee);
+                    }
+
+                    marqueeContainer.addEventListener('mousedown', touchStart);
+                    marqueeContainer.addEventListener('touchstart', touchStart, {passive: true});
+                    marqueeContainer.addEventListener('mouseup', touchEnd);
+                    marqueeContainer.addEventListener('mouseleave', touchEnd);
+                    marqueeContainer.addEventListener('touchend', touchEnd);
+                    marqueeContainer.addEventListener('mousemove', touchMove);
+                    marqueeContainer.addEventListener('touchmove', touchMove, {passive: true});
+
+                    function touchStart(event) {
+                        isDragging = true; 
+                        startX = getPositionX(event); 
+                        prevTranslate = currentTranslate; 
+                        marqueeContainer.style.cursor = 'grabbing';
+                    }
+
+                    function touchMove(event) {
+                        if (isDragging) {
+                            const currentPosition = getPositionX(event); 
+                            const currentDiff = currentPosition - startX; 
+                            currentTranslate = prevTranslate + currentDiff;
+                            if(currentTranslate > 0) currentTranslate -= singleSetWidth; 
+                            if(currentTranslate < -singleSetWidth * 2) currentTranslate += singleSetWidth;
+                            marqueeTrack.style.transform = `translate3d(${currentTranslate.toFixed(2)}px, 0, 0)`; 
+                        }
+                    }
+
+                    function touchEnd() {
+                        if (!isDragging) return; 
+                        isDragging = false; 
+                        scrollPos = currentTranslate;
+                        marqueeContainer.style.cursor = 'grab'; 
+                        lastTime = performance.now();
+                    }
+
+                    function getPositionX(event) { return event.type.includes('mouse') ? event.pageX : event.touches[0].clientX; }
+
+                    requestAnimationFrame(animateMarquee);
+                }, 150);
+            }
+        });
+    </script>
+</body>
+</html>
